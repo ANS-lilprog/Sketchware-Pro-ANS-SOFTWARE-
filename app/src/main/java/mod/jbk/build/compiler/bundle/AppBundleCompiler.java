@@ -84,6 +84,19 @@ public class AppBundleCompiler {
             LogUtil.d(TAG, "Adding metadata file " + mapping + " as com.android.tools.build.obfuscation/proguard.map");
             bundleBuilder.addMetadataFile("com.android.tools.build.obfuscation", "proguard.map", mapping);
         }
+        
+Path r8Metadata = Paths.get(
+        builder.yq.binDirectoryPath, "r8.json");
+
+if (builder.proguard.isShrinkingEnabled()
+        && Files.exists(r8Metadata)) {
+    LogUtil.d(TAG, "Adding R8 metadata file: " + r8Metadata);
+    bundleBuilder.addMetadataFile(
+            "com.android.tools",
+            "r8.json",
+            r8Metadata);
+}
+
 
         try {
             var command = bundleBuilder.build();
