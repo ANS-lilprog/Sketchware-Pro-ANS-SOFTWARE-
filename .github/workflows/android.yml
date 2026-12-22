@@ -91,7 +91,8 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           SKETCHUB_API_KEY: ${{ secrets.SKETCHUB_API_KEY }}
-        run: gradle assembleRelease
+          
+        run: gradle assembleRelease -x :app:uploadCrashlyticsMappingFileRelease
 
       - name: Build Debug APK
         if: github.event_name == 'pull_request'
