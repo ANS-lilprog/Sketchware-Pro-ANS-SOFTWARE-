@@ -28,6 +28,8 @@ class R8Compiler(
         outputDir.deleteRecursively()
         outputDir.mkdirs()
         val output = outputDir.toPath()
+        val metadataPath = Paths.get(yq.binDirectoryPath, "r8.json")
+Files.deleteIfExists(metadataPath)
         val command = R8Command.builder()
             .addProgramFiles(inputs.map { Paths.get(it) })
             .addProguardConfiguration(rules, Origin.unknown())
@@ -37,6 +39,12 @@ class R8Compiler(
             .addLibraryFiles(libs.map { Paths.get(it) })
             .setOutput(output, OutputMode.DexIndexed)
             .setMode(CompilationMode.RELEASE)
+            .setBuildMetadataConsumer { metadata ->
+    Files.write(
+        metadataPath,
+        metadata.toJson().toByteArray(Charsets.UTF_8)
+    )
+            }
             .build()
 
         /*
