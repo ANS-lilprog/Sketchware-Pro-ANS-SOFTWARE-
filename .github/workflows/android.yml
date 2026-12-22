@@ -79,6 +79,13 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
+        
+      - name: Prepare mock Firebase config for release test
+        run: |
+          gradle createMockGoogleServices
+          mkdir -p app/src/release
+          cp app/src/debug/google-services.json app/src/release/google-services.json
+
 
       - name: Build Release APK
         if: github.event_name != 'pull_request'
