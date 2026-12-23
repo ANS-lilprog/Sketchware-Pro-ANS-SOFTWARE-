@@ -343,6 +343,15 @@ public class ProjectBuilder {
                 }
             }
         }
+                if (proguard.isR8Enabled() && proguard.isShrinkingEnabled()) {
+            for (Jp library : builtInLibraryManager.getLibraries()) {
+                String jarPath = BuiltInLibraries.getLibraryClassesJarPathString(library.getName());
+                if (jarPath != null && new File(jarPath).exists()) {
+                    localLibraryJarsWithFullModeOn.add(jarPath);
+                }
+            }
+        }
+
 
         String normalClasspath = getClasspath();
         StringBuilder classpath = new StringBuilder();
