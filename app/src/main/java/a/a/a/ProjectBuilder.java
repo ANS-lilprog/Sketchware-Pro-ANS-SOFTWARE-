@@ -1138,6 +1138,13 @@ public class ProjectBuilder {
                 fullModeLibs.add(obj);
             }
         }
+                for (Jp library : builtInLibraryManager.getLibraries()) {
+            String jarPath = BuiltInLibraries.getLibraryClassesJarPathString(library.getName());
+            if (jarPath != null && new File(jarPath).exists() && !jars.contains(jarPath)) {
+                jars.add(jarPath);
+            }
+        }
+
         logShrinkerTelemetry("r8_start");
         LogUtil.d(TAG, "Running R8: " + jars.size() + " program jars, " + config.size()
                 + " config files, threads=" + proguard.getR8Threads()
