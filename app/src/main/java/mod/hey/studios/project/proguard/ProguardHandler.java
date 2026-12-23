@@ -53,7 +53,8 @@ public class ProguardHandler {
     private static String createAndroidRules() {
         String rulePath = FileUtil.getExternalStorageDir() + "/.sketchware/libs/android-proguard-rules.pro";
 
-        if (!FileUtil.isExistFile(rulePath)) {
+                if (!FileUtil.isExistFile(rulePath) || FileUtil.readFile(rulePath).contains("-dontoptimize")) {
+
             FileUtil.writeFile(rulePath, """
                     -dontusemixedcaseclassnames
                     -dontskipnonpubliclibraryclasses
@@ -109,7 +110,7 @@ public class ProguardHandler {
                     }
                     
                     -keepclassmembers class * {
-                        @android.webkit.JavascriptInterface <methods>;\
+                        @android.webkit.JavascriptInterface <methods>;
                     }
                     
                     -dontwarn android.arch.**
