@@ -835,7 +835,8 @@ public class ProjectBuilder {
                 sb.append("\n");
                 sb.append("-keep class ");
                 sb.append(jp.getPackageName());
-                sb.append(".** { *; }");
+                sb.append(".R$* { *; }");
+
             }
         }
         for (HashMap<String, Object> hashMap : mll.list) {
@@ -844,7 +845,8 @@ public class ProjectBuilder {
                 sb.append("\n");
                 sb.append("-keep class ");
                 sb.append(hashMap.get("packageName").toString());
-                sb.append(".** { *; }");
+                sb.append(".R$* { *; }");
+
             }
         }
 
