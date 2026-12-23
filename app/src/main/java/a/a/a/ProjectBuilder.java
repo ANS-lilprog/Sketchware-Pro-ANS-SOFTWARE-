@@ -1082,7 +1082,7 @@ public class ProjectBuilder {
         }
 
         appendServiceKeepRules(rules);
-        appendFullModeKeepRules(rules);
+        //appendFullModeKeepRules(rules);
 
         File rulesFile = new File(yq.binDirectoryPath, "sketchware_extra_rules.pro");
         Files.writeString(rulesFile.toPath(), rules.toString());
