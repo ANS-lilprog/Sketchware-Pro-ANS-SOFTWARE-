@@ -655,13 +655,16 @@ public class ProjectBuilder {
             dexes.add(BuiltInLibraries.getLibraryDexFile(BuiltInLibraries.HTTP_LEGACY_ANDROID));
         }
 
-        /* Add used built-in libraries' DEX files */
-        for (Jp builtInLibrary : builtInLibraryManager.getLibraries()) {
-            File dexFile = BuiltInLibraries.getLibraryDexFile(builtInLibrary.getName());
-            if (dexFile.exists()) {
-                dexes.add(dexFile);
+                /* Add used built-in libraries' DEX files */
+        if (shrinkerSkipped || !proguard.isShrinkingEnabled() || !proguard.isR8Enabled()) {
+            for (Jp builtInLibrary : builtInLibraryManager.getLibraries()) {
+                File dexFile = BuiltInLibraries.getLibraryDexFile(builtInLibrary.getName());
+                if (dexFile.exists()) {
+                    dexes.add(dexFile);
+                }
             }
         }
+
 
         /* Add local libraries' main DEX files */
         ArrayList<HashMap<String, Object>> list = mll.list;
